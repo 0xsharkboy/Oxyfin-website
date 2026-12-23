@@ -1,0 +1,165 @@
+/* Oxyfin design tokens mapped directly from crates/oxyfin/ui/theme.slint */
+
+:root {
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+
+  /* Light mode: crisp neutral surfaces with Oxyfin cyan brand */
+  --vp-c-bg: #f7f9fc;
+  --vp-c-bg-alt: #eef2f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #eef2f7;
+
+  --vp-c-border: #d8e0ec;
+  --vp-c-divider: #e2e8f0;
+  --vp-c-gutter: #e2e8f0;
+
+  --vp-c-text-1: #0b0d12;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #64748b;
+
+  --vp-c-brand-1: #0c87b0;
+  --vp-c-brand-2: #129dca;
+  --vp-c-brand-3: #0a6d8f;
+  --vp-c-brand-soft: rgba(12, 135, 176, 0.12);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #0c87b0;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #129dca;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: #0a6d8f;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #21b0de 0%, #0c87b0 60%, #075985 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle,
+    rgba(33, 176, 222, 0.24) 0%,
+    rgba(140, 219, 245, 0.12) 45%,
+    transparent 72%
+  );
+  --vp-home-hero-image-filter: blur(52px);
+
+  --oxy-watched: #16a34a;
+  --oxy-warning: #d97706;
+  --oxy-danger: #dc2626;
+  --oxy-surface-card: #ffffff;
+  --oxy-surface-hover: #f1f5f9;
+  --oxy-border: #d8e0ec;
+  --oxy-shadow: 0 12px 32px rgba(11, 13, 18, 0.08);
+}
+
+.dark {
+  /* Exact Oxyfin dark palette from theme.slint */
+  --vp-c-bg: #0b0d12;
+  --vp-c-bg-alt: #0f1219;
+  --vp-c-bg-elv: #181c25;
+  --vp-c-bg-soft: #181c25;
+
+  --vp-c-border: #2b3242;
+  --vp-c-divider: #1f2430;
+  --vp-c-gutter: #181c25;
+
+  --vp-c-text-1: #e8ebf1;
+  --vp-c-text-2: #a9b0bf;
+  --vp-c-text-3: #6b7385;
+
+  --vp-c-brand-1: #4cc9f0;
+  --vp-c-brand-2: #8cdbf5;
+  --vp-c-brand-3: #21b0de;
+  --vp-c-brand-soft: rgba(76, 201, 240, 0.14);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #0b0d12;
+  --vp-button-brand-bg: #4cc9f0;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #0b0d12;
+  --vp-button-brand-hover-bg: #8cdbf5;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #0b0d12;
+  --vp-button-brand-active-bg: #21b0de;
+
+  --vp-button-alt-border: #2b3242;
+  --vp-button-alt-text: #e8ebf1;
+  --vp-button-alt-bg: #181c25;
+  --vp-button-alt-hover-border: #4cc9f0;
+  --vp-button-alt-hover-text: #e8ebf1;
+  --vp-button-alt-hover-bg: #1f2430;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #8cdbf5 0%, #4cc9f0 48%, #21b0de 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle,
+    rgba(76, 201, 240, 0.28) 0%,
+    rgba(18, 64, 79, 0.35) 42%,
+    rgba(11, 13, 18, 0) 72%
+  );
+  --vp-home-hero-image-filter: blur(56px);
+
+  --vp-custom-block-tip-border: rgba(76, 201, 240, 0.35);
+  --vp-custom-block-tip-bg: rgba(76, 201, 240, 0.08);
+  --vp-custom-block-tip-text: #e8ebf1;
+
+  --vp-custom-block-warning-border: rgba(251, 191, 36, 0.35);
+  --vp-custom-block-warning-bg: rgba(251, 191, 36, 0.08);
+
+  --vp-custom-block-danger-border: rgba(248, 113, 113, 0.35);
+  --vp-custom-block-danger-bg: rgba(248, 113, 113, 0.08);
+
+  --oxy-watched: #4ade80;
+  --oxy-warning: #fbbf24;
+  --oxy-danger: #f87171;
+  --oxy-surface-card: #181c25;
+  --oxy-surface-hover: #1f2430;
+  --oxy-border: #2b3242;
+  --oxy-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle polish on VitePress home cards and hero */
+.VPHomeHero .image-src {
+  max-width: 240px;
+  max-height: 240px;
+  filter: drop-shadow(0 16px 40px rgba(33, 176, 222, 0.25));
+}
+
+.VPFeature {
+  border: 1px solid var(--oxy-border) !important;
+  background-color: var(--oxy-surface-card) !important;
+  border-radius: 12px !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease !important;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1) !important;
+  background-color: var(--oxy-surface-hover) !important;
+  transform: translateY(-2px);
+}
+
+.VPButton.brand {
+  font-weight: 600;
+}
+
+/* Custom badge utility */
+.oxy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border: 1px solid rgba(76, 201, 240, 0.25);
+}
+
+.oxy-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--oxy-watched);
+  display: inline-block;
+}
