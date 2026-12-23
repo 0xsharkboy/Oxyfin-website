@@ -16,32 +16,29 @@ bun run build
 bun run preview
 ```
 
-## Hosting on GitHub Pages (`oxyfin.0xsharkboy.dev`)
+## Hosting on Vercel (`oxyfin.0xsharkboy.dev`)
 
-1. In this repository's GitHub settings, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-2. Add a DNS `CNAME` record for `oxyfin.0xsharkboy.dev` pointing to `0xsharkboy.github.io`.
-3. `website/public/CNAME` is already configured with `oxyfin.0xsharkboy.dev`, so GitHub Pages automatically enables HTTPS.
+`vercel.json` is preconfigured for Bun and VitePress (`website/.vitepress/dist`).
+
+1. Import this repository in Vercel.
+2. In **Project Settings > Domains**, add `oxyfin.0xsharkboy.dev` and configure the DNS record Vercel provides (typically a `CNAME` pointing to `cname.vercel-dns.com`).
+3. *(Optional)* In **Project Settings > Environment Variables**, add a read-only `GITHUB_TOKEN` if you want higher GitHub API rate limits during builds.
 
 ## Automatic Updates on New Releases
 
 At build time, `website/.vitepress/data/releases.data.ts` fetches releases from `0xsharkboy/Oxyfin` to populate `/download/` (with OS detection, direct package links and `SHA256SUMS`) and `/changelogs/`.
 
-The `.github/workflows/deploy.yml` workflow rebuilds automatically:
-- On every push to `main`.
-- Every day at `06:00 UTC` via `schedule`.
-- Instantly when triggered by a `repository_dispatch` event of type `oxyfin-release`.
+To automatically rebuild the Vercel site whenever a new Oxyfin release is published:
 
-To trigger an instant website rebuild right after Oxyfin publishes a release, add this step at the end of the `release` job in `0xsharkboy/Oxyfin`'s `.github/workflows/ci.yml` (using a fine-grained PAT `WEBSITE_DISPATCH_TOKEN` with `Contents: Write` on `oxyfin-website`):
+1. In Vercel, open **Project Settings > Git > Deploy Hooks**, create a hook for `main` (e.g. `oxyfin-release`), and copy its URL.
+2. Add it as a GitHub Actions secret named `VERCEL_DEPLOY_HOOK_URL` in this repository (used by `.github/workflows/deploy.yml` on daily schedule and `repository_dispatch`), **or** call the Deploy Hook directly from `0xsharkboy/Oxyfin`'s `.github/workflows/ci.yml` at the end of the `release` job:
 
 ```yaml
-- name: Trigger website rebuild
-  if: env.WEBSITE_DISPATCH_TOKEN != ''
+- name: Trigger website rebuild on Vercel
+  if: env.VERCEL_DEPLOY_HOOK_URL != ''
   env:
-    WEBSITE_DISPATCH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
-  run: |
-    curl -fsSL -X POST \
-      -H "Accept: application/vnd.github+json" \
-      -H "Authorization: Bearer $WEBSITE_DISPATCH_TOKEN" \
-      https://api.github.com/repos/0xsharkboy/oxyfin-website/dispatches \
-      -d '{"event_type":"oxyfin-release"}'
+    VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+  run: curl -fsSL -X POST "$VERCEL_DEPLOY_HOOK_URL"
 ```
+
+That single `curl` call to the Vercel Deploy Hook rebuilds and redeploys `oxyfin.0xsharkboy.dev` automatically on every new Oxyfin release, with zero GitHub PAT required.
