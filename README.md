@@ -1,12 +1,18 @@
 # Oxyfin Website
 
-Official website, download hub, changelogs and documentation for [Oxyfin](https://github.com/0xsharkboy/Oxyfin), built with [VitePress](https://vitepress.dev) and [Bun](https://bun.sh).
+Official website, downloads, changelog and documentation for [Oxyfin](https://github.com/0xsharkboy/Oxyfin), built with [VitePress](https://vitepress.dev) and [Bun](https://bun.sh).
 
 ## Local Development
 
 ```sh
 bun install
 bun run dev
+```
+
+Check the types, Vue components included:
+
+```sh
+bun run typecheck
 ```
 
 Build and preview the static production site:
@@ -26,7 +32,9 @@ bun run preview
 
 ## Automatic Updates on New Releases
 
-At build time, `website/.vitepress/data/releases.data.ts` fetches releases from `0xsharkboy/Oxyfin` to populate `/download/` (with OS detection, direct package links and `SHA256SUMS`) and `/changelogs/`.
+At build time, the loaders in `website/.vitepress/data/` fetch releases from `0xsharkboy/Oxyfin` to populate `/download/` (with OS detection, direct package links and `SHA256SUMS`) and `/changelogs/`.
+
+If GitHub cannot be reached, a build on Vercel or in CI fails, so the last good deployment stays online. A local build only prints a warning and goes on without the releases.
 
 To automatically rebuild the Vercel site whenever a new Oxyfin release is published:
 
