@@ -8,13 +8,14 @@
     "dev": "vitepress dev website",
     "build": "vitepress build website",
     "preview": "vitepress preview website",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit"
   },
   "devDependencies": {
-    "lucide-vue-next": "^0.511.0",
+    "@types/node": "24",
     "markdown-it": "^14.1.0",
     "typescript": "^5.8.3",
     "vitepress": "^1.6.3",
-    "vue": "^3.5.13"
+    "vue": "^3.5.13",
+    "vue-tsc": "^3.4.5"
   }
 }
