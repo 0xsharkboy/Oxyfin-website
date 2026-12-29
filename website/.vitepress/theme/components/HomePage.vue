@@ -248,10 +248,6 @@ const systems = [
 
 @media (min-width: 960px) {
   .hero {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 48px;
     padding-top: 88px;
     padding-bottom: 72px;
   }
@@ -261,9 +257,12 @@ const systems = [
   }
 
   .intro {
-    flex-shrink: 0;
-    width: 400px;
-    margin-top: 0;
+    max-width: 620px;
+    margin-top: 20px;
+  }
+
+  .actions {
+    margin-top: 32px;
   }
 
   .features,
