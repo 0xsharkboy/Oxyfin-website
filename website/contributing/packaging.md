@@ -53,4 +53,4 @@ Pushing the tag triggers `.github/workflows/ci.yml` to build, smoke-test and att
 
 ## Automatic Website Sync
 
-This website rebuilds automatically whenever a new Oxyfin release is published on GitHub (via `repository_dispatch` from Oxyfin's release job, plus a daily scheduled rebuild). Both the [Download page](/download/) and [Changelogs](/changelogs/) update automatically with zero manual edits.
+This website rebuilds automatically whenever a new Oxyfin release is published on GitHub (via `repository_dispatch` from Oxyfin's release job, plus a daily scheduled rebuild). Both the [Download page](/download/) and [Changelog](/changelogs/) update automatically with zero manual edits.

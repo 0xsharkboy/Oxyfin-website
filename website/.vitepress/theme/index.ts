@@ -1,15 +1,17 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
-import HomeShowcase from './components/HomeShowcase.vue'
+import Layout from './Layout.vue'
+import HomePage from './components/HomePage.vue'
 import DownloadPage from './components/DownloadPage.vue'
-import ChangelogsPage from './components/ChangelogsPage.vue'
+import ChangelogPage from './components/ChangelogPage.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
+  Layout,
   enhanceApp({ app }) {
-    app.component('HomeShowcase', HomeShowcase)
+    app.component('HomePage', HomePage)
     app.component('DownloadPage', DownloadPage)
-    app.component('ChangelogsPage', ChangelogsPage)
+    app.component('ChangelogPage', ChangelogPage)
   },
 } satisfies Theme

@@ -13,4 +13,4 @@ Need help with Oxyfin, found a bug, or want to suggest a feature?
 
 - Start a thread in [GitHub Discussions](https://github.com/0xsharkboy/Oxyfin/discussions) for questions or general feedback.
 - Check the [Roadmap](/docs/roadmap) first before opening a feature request.
-- Browse the [Changelogs](/changelogs/) to see what changed in recent releases.
+- Browse the [Changelog](/changelogs/) to see what changed in recent releases.

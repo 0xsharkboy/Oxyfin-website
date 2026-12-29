@@ -1,165 +1,425 @@
-/* Oxyfin design tokens mapped directly from crates/oxyfin/ui/theme.slint */
+/* Colors, radii and text sizes come from crates/oxyfin/ui/theme.slint in the Oxyfin repository. */
 
-:root {
-  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, sans-serif;
-
-  /* Light mode: crisp neutral surfaces with Oxyfin cyan brand */
-  --vp-c-bg: #f7f9fc;
-  --vp-c-bg-alt: #eef2f7;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #eef2f7;
-
-  --vp-c-border: #d8e0ec;
-  --vp-c-divider: #e2e8f0;
-  --vp-c-gutter: #e2e8f0;
-
-  --vp-c-text-1: #0b0d12;
-  --vp-c-text-2: #475569;
-  --vp-c-text-3: #64748b;
-
-  --vp-c-brand-1: #0c87b0;
-  --vp-c-brand-2: #129dca;
-  --vp-c-brand-3: #0a6d8f;
-  --vp-c-brand-soft: rgba(12, 135, 176, 0.12);
-
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: #ffffff;
-  --vp-button-brand-bg: #0c87b0;
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: #ffffff;
-  --vp-button-brand-hover-bg: #129dca;
-  --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: #ffffff;
-  --vp-button-brand-active-bg: #0a6d8f;
-
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(135deg, #21b0de 0%, #0c87b0 60%, #075985 100%);
-  --vp-home-hero-image-background-image: radial-gradient(
-    circle,
-    rgba(33, 176, 222, 0.24) 0%,
-    rgba(140, 219, 245, 0.12) 45%,
-    transparent 72%
-  );
-  --vp-home-hero-image-filter: blur(52px);
-
-  --oxy-watched: #16a34a;
-  --oxy-warning: #d97706;
-  --oxy-danger: #dc2626;
-  --oxy-surface-card: #ffffff;
-  --oxy-surface-hover: #f1f5f9;
-  --oxy-border: #d8e0ec;
-  --oxy-shadow: 0 12px 32px rgba(11, 13, 18, 0.08);
-}
-
+:root,
 .dark {
-  /* Exact Oxyfin dark palette from theme.slint */
-  --vp-c-bg: #0b0d12;
-  --vp-c-bg-alt: #0f1219;
-  --vp-c-bg-elv: #181c25;
-  --vp-c-bg-soft: #181c25;
+  --oxy-base: #0b0d12;
+  --oxy-elevated: #181c25;
+  --oxy-hover: #1f2430;
+  --oxy-border: #2b3242;
+  --oxy-accent: #4cc9f0;
+  --oxy-on-accent: #0b0d12;
 
-  --vp-c-border: #2b3242;
-  --vp-c-divider: #1f2430;
-  --vp-c-gutter: #181c25;
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --vp-layout-max-width: 1264px;
+  --vp-nav-height: 64px;
+  --vp-nav-logo-height: 22px;
+
+  --vp-c-bg: var(--oxy-base);
+  --vp-c-bg-alt: var(--oxy-base);
+  --vp-c-bg-elv: var(--oxy-elevated);
+  --vp-c-bg-soft: var(--oxy-elevated);
+  --vp-c-border: var(--oxy-border);
+  --vp-c-divider: var(--oxy-border);
+  --vp-c-gutter: transparent;
 
   --vp-c-text-1: #e8ebf1;
   --vp-c-text-2: #a9b0bf;
-  --vp-c-text-3: #6b7385;
+  /* Lighter than the muted text of the app, which is too faint for small text on a page. */
+  --vp-c-text-3: #8a92a3;
 
-  --vp-c-brand-1: #4cc9f0;
+  --vp-c-brand-1: var(--oxy-accent);
   --vp-c-brand-2: #8cdbf5;
   --vp-c-brand-3: #21b0de;
-  --vp-c-brand-soft: rgba(76, 201, 240, 0.14);
+  --vp-c-brand-soft: #4cc9f024;
 
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: #0b0d12;
-  --vp-button-brand-bg: #4cc9f0;
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: #0b0d12;
-  --vp-button-brand-hover-bg: #8cdbf5;
-  --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: #0b0d12;
-  --vp-button-brand-active-bg: #21b0de;
+  --vp-sidebar-bg-color: var(--oxy-base);
+  --vp-code-block-bg: var(--oxy-elevated);
+  --vp-code-bg: var(--oxy-elevated);
+  --vp-code-color: var(--vp-c-text-1);
 
-  --vp-button-alt-border: #2b3242;
-  --vp-button-alt-text: #e8ebf1;
-  --vp-button-alt-bg: #181c25;
-  --vp-button-alt-hover-border: #4cc9f0;
-  --vp-button-alt-hover-text: #e8ebf1;
-  --vp-button-alt-hover-bg: #1f2430;
-
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(135deg, #8cdbf5 0%, #4cc9f0 48%, #21b0de 100%);
-  --vp-home-hero-image-background-image: radial-gradient(
-    circle,
-    rgba(76, 201, 240, 0.28) 0%,
-    rgba(18, 64, 79, 0.35) 42%,
-    rgba(11, 13, 18, 0) 72%
-  );
-  --vp-home-hero-image-filter: blur(56px);
-
-  --vp-custom-block-tip-border: rgba(76, 201, 240, 0.35);
-  --vp-custom-block-tip-bg: rgba(76, 201, 240, 0.08);
-  --vp-custom-block-tip-text: #e8ebf1;
-
-  --vp-custom-block-warning-border: rgba(251, 191, 36, 0.35);
-  --vp-custom-block-warning-bg: rgba(251, 191, 36, 0.08);
-
-  --vp-custom-block-danger-border: rgba(248, 113, 113, 0.35);
-  --vp-custom-block-danger-bg: rgba(248, 113, 113, 0.08);
-
-  --oxy-watched: #4ade80;
-  --oxy-warning: #fbbf24;
-  --oxy-danger: #f87171;
-  --oxy-surface-card: #181c25;
-  --oxy-surface-hover: #1f2430;
-  --oxy-border: #2b3242;
-  --oxy-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --vp-custom-block-info-bg: var(--oxy-elevated);
+  --vp-custom-block-tip-bg: var(--oxy-elevated);
+  --vp-custom-block-warning-bg: var(--oxy-elevated);
+  --vp-custom-block-danger-bg: var(--oxy-elevated);
 }
 
-/* Subtle polish on VitePress home cards and hero */
-.VPHomeHero .image-src {
-  max-width: 240px;
-  max-height: 240px;
-  filter: drop-shadow(0 16px 40px rgba(33, 176, 222, 0.25));
+:focus-visible {
+  outline: 2px solid var(--oxy-accent);
+  outline-offset: 2px;
 }
 
-.VPFeature {
-  border: 1px solid var(--oxy-border) !important;
-  background-color: var(--oxy-surface-card) !important;
-  border-radius: 12px !important;
-  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease !important;
+/* Shared pieces of the home, download and changelog pages. */
+
+.oxy-page {
+  font-size: 15px;
+  line-height: 22px;
 }
 
-.VPFeature:hover {
-  border-color: var(--vp-c-brand-1) !important;
-  background-color: var(--oxy-surface-hover) !important;
-  transform: translateY(-2px);
+.oxy-container {
+  width: 100%;
+  max-width: 1264px;
+  margin: 0 auto;
+  padding-right: 24px;
+  padding-left: 24px;
 }
 
-.VPButton.brand {
+.oxy-page-header {
+  padding-top: 36px;
+  padding-bottom: 40px;
+}
+
+.oxy-page-header .oxy-lead {
+  max-width: 620px;
+  margin-top: 14px;
+}
+
+.oxy-hero-title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 42px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.oxy-section-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+
+.oxy-lead {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--vp-c-text-2);
+}
+
+.oxy-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.oxy-row {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.oxy-link {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.oxy-lead .oxy-link {
+  font-weight: inherit;
+}
+
+.oxy-link:hover {
+  color: var(--vp-c-brand-2);
+}
+
+.oxy-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background: var(--oxy-hover);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.oxy-button:hover {
+  background: var(--oxy-border);
+}
+
+.oxy-button.primary {
+  background: var(--oxy-accent);
+  color: var(--oxy-on-accent);
+}
+
+.oxy-button.primary:hover {
+  background: var(--vp-c-brand-2);
+}
+
+@media (min-width: 768px) {
+  .oxy-container {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .oxy-page-header {
+    padding-top: 88px;
+    padding-bottom: 72px;
+  }
+
+  .oxy-page-header .oxy-lead {
+    margin-top: 20px;
+  }
+
+  .oxy-hero-title {
+    font-size: clamp(44px, 5vw, 64px);
+    line-height: 1.1;
+  }
+
+  .oxy-section-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .oxy-lead {
+    font-size: 19px;
+    line-height: 30px;
+  }
+}
+
+@media (min-width: 960px) {
+  .oxy-split {
+    grid-template-columns: minmax(0, 380px) minmax(0, 720px);
+    justify-content: space-between;
+    gap: 48px;
+  }
+}
+
+/* Navigation: the links of the app's top bar, with the accent mark under the current page. */
+
+.VPNavBarTitle .title {
+  font-size: 20px;
+}
+
+.VPNavBarMenuLink.VPNavBarMenuLink {
+  position: relative;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.VPNavBarMenuLink.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBarMenuLink.VPNavBarMenuLink.active {
   font-weight: 600;
 }
 
-/* Custom badge utility */
-.oxy-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  border: 1px solid rgba(76, 201, 240, 0.25);
+.VPNavBarMenuLink.active::after {
+  position: absolute;
+  bottom: 14px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--oxy-accent);
+  content: '';
 }
 
-.oxy-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--oxy-watched);
-  display: inline-block;
+.VPNavBarMenu.menu {
+  margin-right: -12px;
+}
+
+/* The overflow menu would hold nothing: no theme switch, language or social link. */
+.VPNavBarExtra.extra {
+  display: none;
+}
+
+/* Search and the page menu serve the documentation, so they only show there. */
+.Layout:not(.with-sidebar) .VPLocalNav.VPLocalNav,
+.Layout:not(.with-sidebar) .VPNavBarSearch.search {
+  display: none;
+}
+
+.VPNavScreen.VPNavScreen {
+  padding: 0 24px;
+}
+
+.VPNavScreen.VPNavScreen .container {
+  max-width: none;
+  padding-top: 12px;
+}
+
+.VPNavScreenMenuLink.VPNavScreenMenuLink {
+  padding: 18px 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.VPNavScreenMenuLink.VPNavScreenMenuLink:last-child {
+  border-bottom: 0;
+}
+
+/* Documentation. */
+
+.VPSidebarItem.level-0.level-0 > .item > .text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+.VPNavBarTitle .title.title {
+  border-bottom: 0;
+}
+
+.VPDocFooter .pager-link.pager-link {
+  padding: 8px 0;
+  border: 0;
+}
+
+.VPSidebarItem.level-1 {
+  position: relative;
+  padding-left: 14px;
+}
+
+.VPSidebarItem.level-1.level-1 > .item > .link > .text {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.VPSidebarItem.level-1.level-1.is-active > .item > .link > .text {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebarItem.level-1.level-1 > .item > .link:hover > .text {
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebarItem.level-1.is-active::before {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--oxy-accent);
+  content: '';
+}
+
+.VPSidebar .group + .group {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.vp-doc {
+  font-size: 15px;
+}
+
+.vp-doc h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h2 {
+  margin: 40px 0 12px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0;
+}
+
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+.vp-doc h3 {
+  margin-top: 28px;
+  font-size: 17px;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+
+.vp-doc p,
+.vp-doc li,
+.vp-doc td {
+  line-height: 24px;
+}
+
+.vp-doc p,
+.vp-doc li {
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc li > strong,
+.vp-doc p > strong,
+.vp-doc td > strong {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc a {
+  text-decoration: none;
+}
+
+.vp-doc a:hover {
+  text-decoration: underline;
+}
+
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  border-top: 1px solid var(--vp-c-divider);
+  background: none;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 12px 16px 12px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  vertical-align: top;
+}
+
+.vp-doc td {
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc thead tr {
+  border-top: 0;
+}
+
+.VPDocAsideOutline .content.content {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.VPDocAsideOutline .outline-marker {
+  display: none;
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--vp-c-text-1);
+}
+
+@media (min-width: 768px) {
+  .vp-doc h1 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+/* The sidebar is fixed on wide screens: the footer starts beside it. */
+@media (min-width: 960px) {
+  .with-sidebar .site-footer {
+    margin-left: var(--vp-sidebar-width);
+  }
+}
+
+@media (min-width: 1440px) {
+  .with-sidebar .site-footer {
+    margin-right: calc((100vw - var(--vp-layout-max-width)) / 2);
+    margin-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
 }
