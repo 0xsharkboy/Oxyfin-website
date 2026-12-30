@@ -1,3 +1,7 @@
+---
+description: Set up a development environment for Oxyfin on Linux, Windows or macOS, and build the Jellyfin client from source.
+---
+
 # Developer Getting Started
 
 Contributions are welcome, from bug reports and translations to new features and packaging fixes.

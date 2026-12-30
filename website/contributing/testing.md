@@ -1,3 +1,7 @@
+---
+description: Code standards for Oxyfin, and how to run its unit, integration and UI tests against a disposable Jellyfin server.
+---
+
 # Code Standards & Testing
 
 ## Code Standards

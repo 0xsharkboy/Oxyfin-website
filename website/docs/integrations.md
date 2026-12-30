@@ -1,3 +1,7 @@
+---
+description: Connect Seerr to request movies and shows from Oxyfin, and share what you are watching with Discord Rich Presence.
+---
+
 # Integrations
 
 Oxyfin ships with optional, opt-in integrations that stay completely dormant until you enable them in **Settings**.

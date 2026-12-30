@@ -1,3 +1,7 @@
+---
+description: Where Oxyfin stores its settings and logs on Linux, Windows and macOS, and how to customize video playback with mpv.conf.
+---
+
 # Files & mpv.conf
 
 ## File Locations

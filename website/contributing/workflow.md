@@ -1,3 +1,7 @@
+---
+description: Pick an issue, name your branch, format your commits and open a pull request that passes the Oxyfin CI checks.
+---
+
 # Workflow & Commits
 
 ## Picking an Issue

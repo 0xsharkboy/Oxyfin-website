@@ -1,3 +1,7 @@
+---
+description: How Oxyfin is packaged for Flatpak and the AUR, and how a new release is cut and published.
+---
+
 # Packaging & Releases
 
 ## Desktop Metadata

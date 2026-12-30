@@ -1,3 +1,7 @@
+---
+description: Translate Oxyfin into your language by updating an existing gettext catalog or adding a new one.
+---
+
 # Translations
 
 Oxyfin bundles gettext catalogs from `crates/oxyfin/po/<lang>/LC_MESSAGES/oxyfin.po` directly into the binary. Any standard PO editor (Poedit, Lokalize, Weblate or a text editor) can edit them.

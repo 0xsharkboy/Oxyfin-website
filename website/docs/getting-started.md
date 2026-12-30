@@ -1,3 +1,7 @@
+---
+description: Connect Oxyfin to your Jellyfin server and start watching. Requirements, first launch and what the app supports today.
+---
+
 # Getting Started
 
 **Oxyfin** is a native Jellyfin desktop client for Linux, Windows and macOS, written in Rust. Its interface is drawn natively with [Slint](https://slint.dev) and video playback is powered by [libmpv](https://mpv.io) with hardware decoding when available: no web view, no Electron, and no embedded browser.

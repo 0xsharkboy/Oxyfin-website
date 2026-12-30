@@ -1,3 +1,7 @@
+---
+description: How the Oxyfin Cargo workspace is organized, from the Jellyfin API client and libmpv player to the Slint interface.
+---
+
 # Architecture
 
 Oxyfin is organized as a Cargo workspace with clear boundaries between HTTP, media playback, core logic, UI and optional integrations.

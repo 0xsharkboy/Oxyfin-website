@@ -1,3 +1,9 @@
+---
+title: Install Oxyfin, a Jellyfin client for Linux, Windows and macOS
+titleTemplate: false
+description: Install Oxyfin, a native Jellyfin client, on Linux (Flatpak, AppImage, Nix), Windows or macOS, and verify your download.
+---
+
 # Installation
 
 Every release on the [Download page](/download/) (and on [GitHub Releases](https://github.com/0xsharkboy/Oxyfin/releases)) ships a package for each desktop platform along with a `SHA256SUMS` file.

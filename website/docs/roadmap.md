@@ -1,3 +1,7 @@
+---
+description: What Oxyfin supports today, its known limits and the features planned for this native Jellyfin desktop client.
+---
+
 # Roadmap & Known Limits
 
 The canonical roadmap lives in [`ROADMAP.md`](https://github.com/0xsharkboy/Oxyfin/blob/main/ROADMAP.md) in the Oxyfin repository. A feature is marked done only when implemented and tested.

@@ -3,9 +3,23 @@ import { defineConfig } from 'vitepress'
 const SITE_URL = 'https://oxyfin.0xsharkboy.dev'
 const DESCRIPTION =
   'A native Jellyfin desktop client for Linux, Windows and macOS, written in Rust with Slint and libmpv.'
+const SOFTWARE = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Oxyfin',
+  description: DESCRIPTION,
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/og.jpg`,
+  downloadUrl: `${SITE_URL}/download/`,
+  sameAs: 'https://github.com/0xsharkboy/Oxyfin',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Linux, Windows, macOS',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+}
 
 export default defineConfig({
   title: 'Oxyfin',
+  titleTemplate: ':title | Oxyfin for Jellyfin',
   description: DESCRIPTION,
   lang: 'en-US',
   appearance: 'force-dark',
@@ -17,18 +31,31 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#0b0d12' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Oxyfin' }],
-    ['meta', { property: 'og:title', content: 'Oxyfin - Native Jellyfin Desktop Client' }],
-    ['meta', { property: 'og:description', content: DESCRIPTION }],
-    ['meta', { property: 'og:url', content: SITE_URL }],
-    ['meta', { property: 'og:image', content: `${SITE_URL}/screenshots/home.png` }],
+    ['meta', { property: 'og:image', content: `${SITE_URL}/og.jpg` }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Home screen of Oxyfin' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'Oxyfin - Native Jellyfin Desktop Client' }],
-    ['meta', { name: 'twitter:description', content: DESCRIPTION }],
-    ['meta', { name: 'twitter:image', content: `${SITE_URL}/screenshots/home.png` }],
   ],
 
   sitemap: {
     hostname: SITE_URL,
+  },
+
+  transformPageData(page) {
+    const isHome = page.relativePath === 'index.md'
+    const url = `${SITE_URL}/${page.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`
+
+    page.frontmatter.head = [
+      ...(page.frontmatter.head ?? []),
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: isHome ? 'Oxyfin - Native Jellyfin Desktop Client' : page.title }],
+      ['meta', { property: 'og:description', content: page.description || DESCRIPTION }],
+    ]
+    if (isHome) {
+      page.frontmatter.head.push(['script', { type: 'application/ld+json' }, JSON.stringify(SOFTWARE)])
+    }
   },
 
   themeConfig: {

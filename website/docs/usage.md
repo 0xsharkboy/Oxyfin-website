@@ -1,3 +1,7 @@
+---
+description: Browse your Jellyfin libraries, control playback and learn the keyboard shortcuts of Oxyfin on Linux, Windows and macOS.
+---
+
 # Usage & Shortcuts
 
 ## Browsing & Libraries

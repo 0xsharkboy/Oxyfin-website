@@ -1,3 +1,7 @@
+---
+description: How Oxyfin stores your Jellyfin access token, what its logs contain and which network requests it makes. No telemetry, no analytics.
+---
+
 # Privacy & Security
 
 Oxyfin is designed to talk only to your Jellyfin server by default, with zero telemetry and zero analytics.

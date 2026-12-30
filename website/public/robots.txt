@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oxyfin.0xsharkboy.dev/sitemap.xml

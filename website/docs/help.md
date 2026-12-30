@@ -1,3 +1,7 @@
+---
+description: Report a bug, copy your logs, ask a question or suggest a feature for the Oxyfin Jellyfin client.
+---
+
 # Getting Help
 
 Need help with Oxyfin, found a bug, or want to suggest a feature?
