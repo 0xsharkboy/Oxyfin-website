@@ -1,6 +1,7 @@
 // Shape of the GitHub releases, shared by the build-time loader and the client-side fallback.
 
 export const REPO_URL = 'https://github.com/0xsharkboy/Oxyfin'
+export const DONATE_URL = 'https://ko-fi.com/0xsharkboy'
 export const RELEASES_API = 'https://api.github.com/repos/0xsharkboy/Oxyfin/releases'
 
 export interface ReleaseAsset {

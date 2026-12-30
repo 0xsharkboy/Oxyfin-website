@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { REPO_URL } from '../../data/github'
+import { DONATE_URL, REPO_URL } from '../../data/github'
 </script>
 
 <template>
@@ -16,6 +16,7 @@ import { REPO_URL } from '../../data/github'
         <a :href="withBase('/contributing/getting-started')">Contribute</a>
         <a :href="withBase('/docs/roadmap')">Roadmap</a>
         <a :href="`${REPO_URL}/issues/new/choose`">Report an issue</a>
+        <a :href="DONATE_URL">Donate</a>
       </nav>
     </div>
   </footer>

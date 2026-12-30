@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import CommandLine from './CommandLine.vue'
 import { formatDate, formatSize, useLatestRelease, useSystem, type System } from '../composables/release'
-import { REPO_URL, type ReleaseAsset } from '../../data/github'
+import { DONATE_URL, REPO_URL, type ReleaseAsset } from '../../data/github'
 
 const { release, releaseUrl } = useLatestRelease()
 const visitorSystem = useSystem()
@@ -127,6 +127,10 @@ function downloadLabel(asset?: ReleaseAsset | null): string {
           <CommandLine v-if="item.command" :command="item.command" />
         </div>
         <p v-if="section.note" class="muted">{{ section.note }}</p>
+        <p v-if="section.id === 'macos'" class="muted donate">
+          Notarizing it takes a paid Apple developer account.
+          <a class="oxy-link" :href="DONATE_URL">Help fund it on Ko-fi</a>
+        </p>
       </div>
     </section>
 
@@ -161,6 +165,10 @@ function downloadLabel(asset?: ReleaseAsset | null): string {
 
 .oxy-section-title + .muted {
   margin-top: 8px;
+}
+
+.donate {
+  margin-top: 12px;
 }
 
 .package {
